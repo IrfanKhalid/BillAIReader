@@ -24,10 +24,11 @@ def init_db() -> None:
             CREATE TABLE IF NOT EXISTS bills (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 filename TEXT NOT NULL,
-                bill_number TEXT,
-                bill_date TEXT,
-                total_amount_due REAL,
-                payment_status TEXT,
+                bill_month TEXT,
+                consumer_id TEXT,
+                units_consumed REAL,
+                grand_total REAL,
+                connection_type TEXT,
                 data_json TEXT NOT NULL,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             )
@@ -39,16 +40,17 @@ def save_bill(filename: str, data: dict[str, Any]) -> int:
     with _connect() as conn:
         cur = conn.execute(
             """
-            INSERT INTO bills (filename, bill_number, bill_date, total_amount_due,
-                               payment_status, data_json)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO bills (filename, bill_month, consumer_id, units_consumed,
+                               grand_total, connection_type, data_json)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 filename,
-                data.get("bill_number"),
-                data.get("bill_date"),
-                data.get("total_amount_due"),
-                data.get("payment_status"),
+                data.get("bill_month"),
+                data.get("consumer_id"),
+                data.get("units_consumed"),
+                data.get("grand_total"),
+                data.get("connection_type"),
                 json.dumps(data, default=str),
             ),
         )

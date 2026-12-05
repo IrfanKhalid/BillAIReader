@@ -13,31 +13,73 @@ from typing import Any, ClassVar, Optional
 from pydantic import BaseModel, Field, field_validator
 
 
+class BillHistoryEntry(BaseModel):
+    """One row of the 12-month BILL HISTORY table printed on the bill."""
+
+    model_config = {"extra": "ignore", "str_strip_whitespace": True}
+
+    month: Optional[str] = None
+    status: Optional[str] = None
+    units: Optional[float] = None
+    bill_amount: Optional[float] = None
+    payment_amount: Optional[float] = None
+
+
 class BillData(BaseModel):
     """Validated record of one electricity bill."""
 
     model_config = {"extra": "ignore", "str_strip_whitespace": True}
 
-    bill_number: Optional[str] = Field(default=None, description="Bill/invoice reference number")
-    bill_date: Optional[str] = Field(default=None, description="Date bill was issued (YYYY-MM-DD)")
-    due_date: Optional[str] = Field(default=None, description="Payment due date (YYYY-MM-DD)")
-    billing_period: Optional[str] = Field(default=None, description="Period the bill covers")
-    consumer_name: Optional[str] = Field(default=None, description="Consumer full name")
-    consumer_address: Optional[str] = Field(default=None, description="Service address")
-    meter_number: Optional[str] = Field(default=None, description="Meter serial number")
-    previous_reading: Optional[float] = Field(default=None, description="Previous meter reading kWh")
-    current_reading: Optional[float] = Field(default=None, description="Current meter reading kWh")
-    units_consumed: Optional[float] = Field(default=None, description="Units consumed in kWh")
-    tariff_rate: Optional[float] = Field(default=None, description="Rate per kWh")
-    energy_charge: Optional[float] = Field(default=None, description="Energy charge before taxes")
-    tax_amount: Optional[float] = Field(default=None, description="Total taxes")
-    total_amount_due: Optional[float] = Field(default=None, description="Total payable amount")
-    payment_status: Optional[str] = Field(default=None, description="PAID / UNPAID / PARTIALLY PAID / NOT STATED")
-    provider_name: Optional[str] = Field(default=None, description="Utility company name")
+    # ---------- header / dates ----------
+    bill_month: Optional[str] = Field(default=None, description="Billing month, e.g. SEP 26")
+    issue_date: Optional[str] = Field(default=None, description="Bill issue date")
+    reading_date: Optional[str] = Field(default=None, description="Meter reading date")
+    due_date: Optional[str] = Field(default=None, description="Payment due date")
+    # ---------- consumer block ----------
+    reference_no: Optional[str] = None
+    consumer_id: Optional[str] = None
+    consumer_name: Optional[str] = None
+    consumer_address: Optional[str] = None
+    category: Optional[str] = None
+    tariff_category: Optional[str] = None
+    tariff: Optional[str] = None
+    san_load: Optional[float] = None
+    # ---------- meter block ----------
+    meter_no: Optional[str] = None
+    meter_factor: Optional[float] = None
+    previous_reading: Optional[float] = None
+    present_reading: Optional[float] = None
+    units_consumed: Optional[float] = None
+    # ---------- charges breakdown (Rs.) ----------
+    total_electricity_charges: Optional[float] = None
+    subsidies: Optional[float] = None
+    net_electricity_charges: Optional[float] = None
+    taxes: Optional[float] = None
+    current_bill: Optional[float] = None
+    arrears: Optional[float] = None
+    installment: Optional[float] = None
+    adjustments: Optional[float] = None
+    we_credit: Optional[float] = None
+    lock_open_credit: Optional[float] = None
+    total_fpa: Optional[float] = None
+    grand_total: Optional[float] = None
+    # ---------- payable block ----------
+    lp_surcharge: Optional[str] = None
+    payable_within_due_date: Optional[float] = None
+    payable_after_due_date_till_ct: Optional[float] = None
+    payable_after_due_date_after_ct: Optional[float] = None
+    # ---------- connection type ----------
+    connection_type: Optional[str] = None
+    # ---------- 12-month history table ----------
+    bill_history: list[BillHistoryEntry] = Field(default_factory=list)
 
     NUMERIC_FIELDS: ClassVar[set[str]] = {
-        "previous_reading", "current_reading", "units_consumed",
-        "tariff_rate", "energy_charge", "tax_amount", "total_amount_due",
+        "san_load", "meter_factor", "previous_reading", "present_reading",
+        "units_consumed", "total_electricity_charges", "subsidies",
+        "net_electricity_charges", "taxes", "current_bill", "arrears",
+        "installment", "adjustments", "we_credit", "lock_open_credit",
+        "total_fpa", "grand_total", "payable_within_due_date",
+        "payable_after_due_date_till_ct", "payable_after_due_date_after_ct",
     }
 
     @field_validator("*", mode="before")

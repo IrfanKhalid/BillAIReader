@@ -3,5 +3,8 @@ __pycache__/
 .venv/
 venv/
 uploads/*
-data/*.db
+data/*
+
+# third-party challenge materials (bills + participant guide) stay local
+evaluation/data/
 phoenix_trace/

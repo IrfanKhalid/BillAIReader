@@ -1,18 +1,122 @@
 {
-  "bill_number": "KWH-2026-001842",
-  "bill_date": "05/02/2026",
-  "due_date": "25/02/2026",
-  "billing_period": "01/01/2026 to 31/01/2026",
+  "bill_month": "SEP 26",
+  "issue_date": "18 SEP 26",
+  "reading_date": "15 SEP 26",
+  "due_date": "28 SEP 26",
+  "reference_no": "11-2223334-01",
+  "consumer_id": "55-6677889-02",
   "consumer_name": "Muhammad Irfan",
   "consumer_address": "42-C, Model Town, Lahore",
-  "meter_number": "MT-88991234",
-  "previous_reading": 12045.0,
-  "current_reading": 12390.0,
-  "units_consumed": 345.0,
-  "tariff_rate": 18.5,
-  "energy_charge": 6382.5,
-  "tax_amount": 1015.0,
-  "total_amount_due": 7397.5,
-  "payment_status": "UNPAID",
-  "provider_name": "NATIONAL POWER SUPPLY COMPANY"
+  "category": "Unprotected",
+  "tariff_category": "Domestic",
+  "tariff": "A-1A(01)",
+  "san_load": 3,
+  "meter_no": "MT-88991234",
+  "meter_factor": 1,
+  "previous_reading": 9919,
+  "present_reading": 10107,
+  "units_consumed": 188,
+  "total_electricity_charges": 7348,
+  "subsidies": 566,
+  "net_electricity_charges": 6782,
+  "taxes": 1314,
+  "current_bill": 8096,
+  "arrears": 0,
+  "installment": 0,
+  "adjustments": 0,
+  "we_credit": 0,
+  "lock_open_credit": 0,
+  "total_fpa": 471,
+  "grand_total": 8567,
+  "lp_surcharge": "339 / 678",
+  "payable_within_due_date": 8567,
+  "payable_after_due_date_till_ct": 8906,
+  "payable_after_due_date_after_ct": 9245,
+  "connection_type": "STANDARD",
+  "bill_history": [
+    {
+      "month": "SEP25",
+      "status": "EX",
+      "units": 179,
+      "bill_amount": 2179,
+      "payment_amount": 2179
+    },
+    {
+      "month": "OCT25",
+      "status": "EX",
+      "units": 192,
+      "bill_amount": 2377,
+      "payment_amount": 2476
+    },
+    {
+      "month": "NOV25",
+      "status": "EX",
+      "units": 191,
+      "bill_amount": 2547,
+      "payment_amount": 2547
+    },
+    {
+      "month": "DEC25",
+      "status": "EX",
+      "units": 189,
+      "bill_amount": 2780,
+      "payment_amount": 2780
+    },
+    {
+      "month": "JAN26",
+      "status": "EX",
+      "units": 182,
+      "bill_amount": 2705,
+      "payment_amount": 2705
+    },
+    {
+      "month": "FEB26",
+      "status": "EX",
+      "units": 182,
+      "bill_amount": 2871,
+      "payment_amount": 2871
+    },
+    {
+      "month": "MAR26",
+      "status": "EX",
+      "units": 201,
+      "bill_amount": 10410,
+      "payment_amount": 10410
+    },
+    {
+      "month": "APR26",
+      "status": null,
+      "units": 165,
+      "bill_amount": 7783,
+      "payment_amount": 0
+    },
+    {
+      "month": "MAY26",
+      "status": null,
+      "units": 192,
+      "bill_amount": 8520,
+      "payment_amount": 0
+    },
+    {
+      "month": "JUN26",
+      "status": "EX",
+      "units": 179,
+      "bill_amount": 8026,
+      "payment_amount": 8026
+    },
+    {
+      "month": "JUL26",
+      "status": "EX",
+      "units": 191,
+      "bill_amount": 8027,
+      "payment_amount": 8027
+    },
+    {
+      "month": "AUG26",
+      "status": "EX",
+      "units": 185,
+      "bill_amount": 7895,
+      "payment_amount": 7895
+    }
+  ]
 }

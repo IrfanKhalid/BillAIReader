@@ -18,15 +18,21 @@ logger = logging.getLogger(__name__)
 
 _OLLAMA_MODEL = "llama3.1:8b"  # override with env var OLLAMA_MODEL
 
-_SYSTEM_PROMPT = """You are a precise data-extraction engine for electricity bills.
+_RULES = """You are a precise data-extraction engine for electricity bills
+(Pakistani utilities: LESCO / IESCO / KESC).
 Extract the values of the attributes listed below from the raw OCR text of one bill.
 
 Rules:
 - Use ONLY information present in the OCR text. Never guess or invent values.
 - If an attribute cannot be found, use null.
-- Dates: output as YYYY-MM-DD when determinable, otherwise copy the original string.
 - Numbers: output as plain JSON numbers without currency symbols or thousand separators.
-- payment_status must be one of: "PAID", "UNPAID", "PARTIALLY PAID", "NOT STATED".
+- connection_type must be "NET-METERED" if the bill mentions net metering /
+  solar buyback / green meter / export-import units; otherwise "STANDARD".
+- Parse the 12-month "BILL HISTORY" table into bill_history: one object per
+  row with keys month, status, units, bill_amount, payment_amount, ordered
+  oldest month first. Copy month codes verbatim (e.g. "SEP25"). Use 0 for
+  blank amounts. If no history table exists, use [].
+- payment-like figures on the bill are in Rs.; strip commas.
 
 Output attributes:
 {schema}
@@ -64,7 +70,7 @@ def extract_bill(ocr_text: str) -> BillData:
     """
     from config.attributes import schema_hint
 
-    system = _SYSTEM_PROMPT.format(schema=schema_hint())
+    system = _RULES.format(schema=schema_hint())
     with trace_span("llm.extraction") as span:
         try:
             llm = _get_llm()

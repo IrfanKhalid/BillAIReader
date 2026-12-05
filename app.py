@@ -86,9 +86,11 @@ with st.sidebar:
     bills = store.list_bills()
     if bills:
         for b in bills:
-            amount = b.get("total_amount_due")
+            amount = b.get("grand_total")
             st.write(f"**#{b['id']}** {b['filename']} — "
-                     f"{'₨' + str(amount) if amount else '—'} · {b.get('payment_status') or '—'}")
+                     f"{b.get('bill_month') or '—'} · "
+                     f"{'Rs ' + format(amount, ',.0f') if amount else '—'} · "
+                     f"{b.get('connection_type') or '—'}")
     else:
         st.write("_No bills stored yet_")
 
@@ -127,7 +129,7 @@ if st.session_state.bill_json:
     st.download_button(
         "⬇️ Download JSON",
         data=json.dumps(data, indent=2, default=str),
-        file_name=f"{data.get('bill_number') or 'bill'}.json",
+        file_name=f"{data.get('bill_month') or 'bill'}.json",
         mime="application/json",
     )
 

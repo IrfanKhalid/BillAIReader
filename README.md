@@ -50,12 +50,27 @@ streamlit run app.py        # → http://localhost:8501
 ## Attributes (the "constants")
 
 Defined once in `config/attributes.py` — the extractor prompt, validation
-schema and UI all derive from it:
+schema and UI all derive from it. Schema aligned with the AI App Challenge
+level-1 JSON, based on real LESCO/IESCO/KESC bills:
 
-bill_number, bill_date, due_date, billing_period, consumer_name,
-consumer_address, meter_number, previous_reading, current_reading,
-units_consumed, tariff_rate, energy_charge, tax_amount, total_amount_due,
-payment_status, provider_name.
+- **Header/dates:** bill_month, issue_date, reading_date, due_date
+- **Consumer:** reference_no, consumer_id, consumer_name, consumer_address,
+  category, tariff_category, tariff, san_load
+- **Meter:** meter_no, meter_factor (MF), previous_reading, present_reading,
+  units_consumed
+- **Charges (Rs.):** total_electricity_charges, subsidies,
+  net_electricity_charges, taxes, current_bill, arrears, installment,
+  adjustments, we_credit, lock_open_credit, total_fpa, grand_total
+- **Payable:** lp_surcharge, payable_within_due_date,
+  payable_after_due_date_till_ct, payable_after_due_date_after_ct
+- **Connection:** connection_type (NET-METERED / STANDARD)
+- **bill_history:** the 12-month table (month, status, units, bill_amount,
+  payment_amount) used for trend questions
+
+Trend analytics (average, highest month, YoY, summer vs winter, 3-month
+trend, next-month estimate, unpaid months, budgeting, cost per unit) are
+**computed in Python** (`core/qa.py::compute_analytics`) and injected into
+the Q&A prompt — the LLM only phrases the answer, it never does arithmetic.
 
 To add an attribute: add an `Attribute(...)` entry in `config/attributes.py`
 and a matching Pydantic field in `schemas/bill.py`. Nothing else changes.
