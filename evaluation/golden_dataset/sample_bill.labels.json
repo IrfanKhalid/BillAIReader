@@ -1,0 +1,18 @@
+{
+  "bill_number": "KWH-2026-001842",
+  "bill_date": "05/02/2026",
+  "due_date": "25/02/2026",
+  "billing_period": "01/01/2026 to 31/01/2026",
+  "consumer_name": "Muhammad Irfan",
+  "consumer_address": "42-C, Model Town, Lahore",
+  "meter_number": "MT-88991234",
+  "previous_reading": 12045.0,
+  "current_reading": 12390.0,
+  "units_consumed": 345.0,
+  "tariff_rate": 18.5,
+  "energy_charge": 6382.5,
+  "tax_amount": 1015.0,
+  "total_amount_due": 7397.5,
+  "payment_status": "UNPAID",
+  "provider_name": "NATIONAL POWER SUPPLY COMPANY"
+}
