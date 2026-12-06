@@ -2,7 +2,7 @@
 CSV / Excel plumbing for batch Q&A.
 
 1. append_bill()      - appends one extracted bill (flat attributes + the
-                        bill_history array as a JSON string) as a new row of
+                        bill_history array as a JSON string), Inside the quoted CSV cell, every quotation mark is doubled, as a new row of
                         the bill CSV configured via BILL_CSV in .env.
 2. answer_questions() - reads the questions file configured via QA_CSV in .env
                         (CSV or Excel), finds every row whose image column
