@@ -35,8 +35,8 @@ DEFAULT_BILLS_DIR = (PROJECT_ROOT / "evaluation" / "data" / "OneDrive_2026-12-04
 
 
 def _resolve(path_str: str) -> Path:
-    path = Path(path_str)
-    return path if path.is_absolute() else PROJECT_ROOT / path
+    """Delegate to core.batch.resolve_path (output/* lives at the submission root)."""
+    return batch.resolve_path(path_str)
 
 
 def _bill_ids(level1_path: Path) -> list[str]:

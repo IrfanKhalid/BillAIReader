@@ -28,17 +28,34 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent      # .../source/
+SUBMISSION_ROOT = PROJECT_ROOT.parent                      # submission root
 
 # header names accepted for the image-matching column
 _IMAGE_HEADERS = {"image", "image_file", "image_name", "filename", "file",
                   "bill_image", "bill_image_name"}
 
 
-def _resolve(path_str: str) -> Path:
-    """Resolve a configured path against the project root unless absolute."""
+def resolve_path(path_str: str) -> Path:
+    """
+    Resolve a configured path.
+
+    Absolute paths are kept. Relative paths starting with 'output/' resolve
+    against the submission root (../ from source/), so the deliverables stay
+    at <submission>/output/; everything else resolves against the source
+    folder (code, data/, uploads/).
+    """
     path = Path(path_str)
-    return path if path.is_absolute() else PROJECT_ROOT / path
+    if path.is_absolute():
+        return path
+    if path.parts and path.parts[0] == "output":
+        return SUBMISSION_ROOT / path
+    return PROJECT_ROOT / path
+
+
+def _resolve(path_str: str) -> Path:
+    """Internal alias kept for readability inside this module."""
+    return resolve_path(path_str)
 
 
 def _image_header(headers: list[str]) -> str:
