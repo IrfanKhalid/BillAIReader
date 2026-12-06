@@ -1,129 +1,121 @@
 ﻿bill_id,question_id,question,answer
-IESCO_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. The bill data specifies the connection type as ""STANDARD."" There is no indication of a net-metered (solar) connection in the provided information."
-IESCO_0002,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was October 2025, with 656.0 units."
-IESCO_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a fuel adjustment of 370.76 for the month of August 2026.
-IESCO_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the payment is not made on time, the late payment surcharge will be 1,491.0. This amount is applicable if the payment is made after the due date but before the cutoff date. If the payment is made after the cutoff date, the surcharge will increase to 1,981.0."
-IESCO_0002,Q5,Am I consuming more units than in the same month last year?,I cannot find that information on the bill.
-IESCO_0002,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the last 12 months is 323.3 units. This month, the consumer used 677 units, which is 109.4% higher than the average."
-IESCO_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,"The consumer consumes a total of 937.0 units in summer and 298.0 units in winter. Therefore, the consumer uses 639.0 more units in summer than in winter."
-IESCO_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","No, the consumer has not been paying every bill. There are unpaid months, specifically September 2025, March 2026, May 2026, and July 2026."
-IESCO_0002,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone up over the last 3 months. The trend for the last 3 months is ""UP."""
-IESCO_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the 12 months trend, you should expect to consume an estimated 401.3 units next month. This estimate is based on the average consumption of the last three months."
-IESCO_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you want to spread your electricity cost evenly across the year, you should set aside approximately 19,380.8 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-IESCO_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (525 units), your bill would be roughly estimated at 55363.5. This estimate is based on the effective cost per unit of 105.26 multiplied by the units consumed (525)."
-IESCO_0003,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"The connection type is a standard connection. This is indicated in the bill data, which specifies ""connection_type"": ""STANDARD"". There is no mention of net-metering or solar in the provided information."
-IESCO_0003,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was September 2025, with 75.0 units."
-IESCO_0003,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 172.0 for the month of September 2026.
-IESCO_0003,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date will be 1711.0, and after the cutoff date, it will be 1773.0."
-IESCO_0003,Q5,Am I consuming more units than in the same month last year?,"No, the consumer is consuming fewer units than in the same month last year. In September of last year, the consumer used 75.0 units, while this September, the consumer used 57.0 units, which is a decrease of 18.0 units."
-IESCO_0003,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is 40.8 units. This month, the consumer used 57.0 units, which is 39.7% higher than the average."
-IESCO_0003,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,"The total units consumed in summer (June-August) is 167.0, while the total units consumed in winter (December-February) is 117.0. Therefore, the consumer consumes 50.0 more units in summer than in winter."
-IESCO_0003,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","Yes, the consumer has paid all bills for the past 12 months, as indicated by the record of unpaid months being empty."
-IESCO_0003,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone up over the last 3 months. The average for the last 3 months is 55.7 units, compared to the previous 3 months' average of 47.3 units."
-IESCO_0003,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the 12 months trend, you should expect to consume an estimated 55.7 units next month. This estimate is derived from the average consumption of the last three months."
-IESCO_0003,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you want to spread your electricity cost evenly across the year, you should set aside 891.5 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-IESCO_0003,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (49 units), your bill would be roughly estimated at 1,277.0. This is based on the bill amount from last month for 49 units."
-IESCO_0005,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. The bill data specifies the connection type as ""STANDARD."""
-IESCO_0005,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was August 2026, with 246.0 units."
-IESCO_0005,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 599.0 for the month of September 26.
-IESCO_0005,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date will be 8939.0, and after the cutoff date, it will be 9274.0."
-IESCO_0005,Q5,Am I consuming more units than in the same month last year?,"Yes, the consumer is consuming more units than in the same month last year. In September 2025, the consumer used 172.0 units, while in September 2026, the consumer used 177.0 units, which is an increase of 5.0 units."
-IESCO_0005,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is 156.9 units. This month, the consumer used 177 units, which is 12.8% higher than the average."
-IESCO_0005,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,You consume 277.0 more units in summer (677.0 units) than in winter (400.0 units).
-IESCO_0005,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","No, the consumer has not been paying every bill. The bill history shows that there is one unpaid month, which is May 26."
-IESCO_0005,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone up over the last 3 months. The average for the last 3 months is 225.7 units, compared to the previous 3 months' average of 184.3 units. This indicates an upward trend in consumption."
-IESCO_0005,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the 12 months trend, you should expect to consume an estimated 225.7 units next month."
-IESCO_0005,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you want to spread your electricity cost evenly across the year, you should set aside 4,352.5 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-IESCO_0005,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (246 units), your bill would be roughly estimated at 11,926.0. This estimate is based on the bill amount from last month, which was for 246 units consumed."
-KESC_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. I determined this from the bill data, which specifies the connection type as ""STANDARD."""
-KESC_0002,Q2,Which month in the last 12 months had the highest units consumed?,I cannot find that information on the bill.
-KESC_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 613.31 for the month of September 2026.
-KESC_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff time will be 7939.0, and the amount payable after the due date after the cutoff time will be 8257.0."
-KESC_0002,Q5,Am I consuming more units than in the same month last year?,"The bill does not show the units consumed in the same month last year, so I cannot determine if you are consuming more units than in that period."
-KESC_0002,Q6,"What are my average monthly units consumed, and how does this month compare?","The bill does not show the average monthly units consumed. However, for the current month of September 2026, the consumer has consumed 159.0 units. Since there are no historical months parsed, I cannot provide a comparison to previous months."
-KESC_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,I cannot find that information on the bill.
-KESC_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",The bill does not show any payment history for the past 12 months.
-KESC_0002,Q9,Have my units consumed gone up or down over the last 3 months?,"The bill does not show the units consumed for the last 3 months, so I cannot determine if your units consumed have gone up or down."
-KESC_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",I cannot find that information on the bill.
-KESC_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","To spread the electricity cost evenly across the year, you should set aside approximately 635.04 each month. This is calculated by taking the current bill amount of 7620.53 and dividing it by 12 months."
-KESC_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?","If the consumer consumes the same units as last month, the estimated bill would be approximately 7620.53, as this is the current bill amount for 159 units consumed."
-KESC_0003,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. I determined this from the bill data, which specifies the connection type as ""STANDARD."""
-KESC_0003,Q2,Which month in the last 12 months had the highest units consumed?,I cannot find that information on the bill.
-KESC_0003,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?","You are being charged a fuel adjustment of 1,280.14 for the month of September 2026."
-KESC_0003,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the payment is not made by the due date, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date is 26,296.0, and the amount payable after the due date after the cutoff date is 27,345.0."
-KESC_0003,Q5,Am I consuming more units than in the same month last year?,"The bill does not show the units consumed in the same month last year, so I cannot determine if you are consuming more units than in that period."
-KESC_0003,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is not provided in the bill data. However, the total billed amount for the last 12 months is 96096.0, which indicates that the consumer has paid for all 12 months. 
-
-This month, the consumer has consumed 459.0 units. Since the average monthly units consumed is not specified, I cannot provide a direct comparison. 
-
-In summary, the average monthly units consumed is not available, and this month's consumption is 459.0 units."
-KESC_0003,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,I cannot find that information on the bill.
-KESC_0003,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","Yes, the consumer has paid every bill for the past 12 months, as indicated by the analytics stating that all 12 months have been paid."
-KESC_0003,Q9,Have my units consumed gone up or down over the last 3 months?,"The bill data does not show the units consumed for the last three months, so I cannot find that information on the bill."
-KESC_0003,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",I cannot find that information on the bill.
-KESC_0003,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",You should set aside 8008.0 each month to spread your electricity cost evenly across the year.
-KESC_0003,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month, your bill would be roughly 20088.96. This is based on the total electricity charges for the current month, which is for 459 units consumed."
-KESC_0005,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. I determined this from the bill data, which specifies the connection type as ""STANDARD."""
-KESC_0005,Q2,Which month in the last 12 months had the highest units consumed?,I cannot find that information on the bill.
-KESC_0005,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 290.39 for the month of April 2026.
-KESC_0005,Q4,"If I don't pay on time, what late payment surcharges will be added?","If you don't pay on time, the late payment surcharges will be 724.07 for the first period and 1,448.13 for the second period."
-KESC_0005,Q5,Am I consuming more units than in the same month last year?,I cannot find that information on the bill.
-KESC_0005,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the last 12 months is not provided in the bill data. However, the current month's consumption is 238.0 units. Since the history months parsed is 0, I cannot find the average monthly units consumed to compare with this month's usage."
-KESC_0005,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,I cannot find that information on the bill.
-KESC_0005,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","No, the consumer has not been paying every bill. The unpaid months are January 2026, February 2026, and March 2026."
-KESC_0005,Q9,Have my units consumed gone up or down over the last 3 months?,I cannot find that information on the bill.
-KESC_0005,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",I cannot find that information on the bill.
-KESC_0005,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you wanted to spread your electricity cost evenly across the year, you should set aside approximately 2874.2 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-KESC_0005,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (which was 12136.0), your bill would be roughly 12136.0."
-KESC_0006,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. I determined this from the bill data, which specifies the connection type as ""STANDARD."""
-KESC_0006,Q2,Which month in the last 12 months had the highest units consumed?,I cannot find that information on the bill.
-KESC_0006,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?","You are being charged a total fuel adjustment of 1,294.54 for the month of September 2026."
-KESC_0006,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be 830.14 for the first period and 1660.28 for the second period."
-KESC_0006,Q5,Am I consuming more units than in the same month last year?,I cannot find that information on the bill.
-KESC_0006,Q6,"What are my average monthly units consumed, and how does this month compare?","The bill does not show the average monthly units consumed over the past months. However, for the current month of September 2026, the consumer has consumed 371.0 units. Since there are no previous months with billed amounts, I cannot provide a comparison to an average."
-KESC_0006,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,I cannot find that information on the bill.
-KESC_0006,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","No, the consumer has not been paying every bill. The bill history shows that there are unpaid months from September 2025 to August 2026."
-KESC_0006,Q9,Have my units consumed gone up or down over the last 3 months?,I cannot find that information on the bill.
-KESC_0006,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",I cannot find that information on the bill.
-KESC_0006,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","The bill does not show the total billed amount for the past 12 months, so I cannot determine how much you should set aside each month to spread your electricity cost evenly across the year."
-KESC_0006,Q12,"If I consume the same units as last month, what would my bill be roughly?","The bill does not show the previous month's consumption or bill amount, so I cannot find that information on the bill."
-LESCO_0001,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. The bill data specifies the connection type as ""STANDARD."" There is no indication of it being a net-metered (solar) connection."
-LESCO_0001,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was March 2026, with 201.0 units."
-LESCO_0001,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 471.0 for the month of September 26.
-LESCO_0001,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date will be 8906.0, and the amount payable after the due date after the cutoff date will be 9245.0."
-LESCO_0001,Q5,Am I consuming more units than in the same month last year?,"Yes, the consumer is consuming more units than in the same month last year. In September 2025, the consumer used 179.0 units, while in September 2026, the consumer used 188.0 units, which is an increase of 9.0 units."
-LESCO_0001,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is 185.7 units. This month, the consumer used 188.0 units, which is 1.2% higher than the average."
-LESCO_0001,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,"The total units consumed in summer (June-August) is 555.0, while the total units consumed in winter (December-February) is 553.0. Therefore, the consumer consumes 2.0 more units in summer than in winter."
-LESCO_0001,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","Yes, the consumer has paid every bill for the past 12 months, as indicated by the record of all 12 months being marked as paid."
-LESCO_0001,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone up over the last 3 months. The trend for the last 3 months is ""UP."""
-LESCO_0001,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the pre-computed analytics, you should expect to consume an estimated 185.0 units next month. This estimate is based on the average consumption of the last three months."
-LESCO_0001,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you want to spread your electricity cost evenly across the year, you should set aside 5510.0 each month. This figure represents the even monthly budget calculated based on your total billed amount over the past 12 months."
-LESCO_0001,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month, which was 185 units, your estimated bill would be approximately 8425.0. This estimate is based on the average bill amount for the last three months, which is 185.0 units."
-LESCO_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"The connection type is a standard connection. This is indicated in the bill data under the ""connection_type"" field, which specifies ""STANDARD."""
-LESCO_0002,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was October 2025, with 829.0 units."
-LESCO_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 806.0 for the month of September 2026.
-LESCO_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date will be 25,359.0, and the amount payable after the cutoff date will be 26,345.0."
-LESCO_0002,Q5,Am I consuming more units than in the same month last year?,"Yes, the consumer is consuming more units than in the same month last year. In September of last year (SEP25), the consumer used 30.0 units, while this September (SEP26), the consumer used 417.0 units, which is an increase of 387.0 units."
-LESCO_0002,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is 232.9 units. This month, the consumer used 417 units, which is 79% higher than the average monthly consumption."
-LESCO_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,"The consumer consumes a total of 998.0 units in summer and 292.0 units in winter. To find out how many more units are consumed in summer than in winter, we subtract the winter total from the summer total: 
-
-998.0 units (summer) - 292.0 units (winter) = 706.0 units.
-
-Therefore, the consumer consumes 706.0 more units in summer than in winter."
-LESCO_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","Yes, the consumer has paid all bills for the past 12 months, as indicated by the record of unpaid months showing none."
-LESCO_0002,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone up over the last 3 months. The average units consumed in the last 3 months is 332.7, compared to the previous 3 months' average of 257.7. This indicates an upward trend in consumption."
-LESCO_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the 12 months trend, you should expect to consume an estimated 332.7 units next month."
-LESCO_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","To spread the electricity cost evenly across the year, you should set aside approximately 9,475.3 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-LESCO_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (426 units), your bill would be roughly estimated at 23655.0, as that was the amount billed for those units in the previous month (AUG26)."
-LESCO_0008,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,"This is a standard connection. I determined this from the bill data, which specifies the connection type as ""STANDARD."""
-LESCO_0008,Q2,Which month in the last 12 months had the highest units consumed?,"The month in the last 12 months that had the highest units consumed was June 2025, with 194.0 units."
-LESCO_0008,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",You are being charged a total fuel adjustment of 231.5 for the month of APR-26.
-LESCO_0008,Q4,"If I don't pay on time, what late payment surcharges will be added?","If the consumer does not pay on time, the late payment surcharges will be as follows: the amount payable after the due date until the cutoff date is 1981.0, and after the cutoff date, it will be 2051.0."
-LESCO_0008,Q5,Am I consuming more units than in the same month last year?,"No, the consumer is consuming fewer units than in the same month last year. In April 2025, the consumer used 103.0 units, while in April 2026, the consumer used 89.0 units, which is a decrease of 14.0 units."
-LESCO_0008,Q6,"What are my average monthly units consumed, and how does this month compare?","The average monthly units consumed over the past 12 months is 145.2 units. This month, the consumer used 89.0 units, which is 38.7% lower than the average."
-LESCO_0008,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,"The total units consumed in summer (June-August) is 552.0, while the total units consumed in winter (December-February) is 427.0. Therefore, the consumer consumes 125.0 more units in summer than in winter."
-LESCO_0008,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?","Yes, the consumer has paid all bills for the past 12 months, as indicated by the record of payments showing no unpaid months."
-LESCO_0008,Q9,Have my units consumed gone up or down over the last 3 months?,"The units consumed have gone down over the last 3 months. The average units consumed in the last 3 months is 147.7, while the current month's consumption is 89.0, indicating a downward trend."
-LESCO_0008,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?","Based on the 12 months trend, you should expect to consume an estimated 147.7 units next month."
-LESCO_0008,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?","If you want to spread your electricity cost evenly across the year, you should set aside approximately 1891.7 each month. This figure is based on the even monthly budget calculated from your total billed amount over the past 12 months."
-LESCO_0008,Q12,"If I consume the same units as last month, what would my bill be roughly?","If you consume the same units as last month (139 units), your bill would be roughly estimated at 2,303.0. This estimate is based on the last month's bill amount of 3,033.0 for 139 units, which gives an average cost per unit of approximately 21.8."
+IESCO_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+IESCO_0002,Q2,Which month in the last 12 months had the highest units consumed?,
+IESCO_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+IESCO_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+IESCO_0002,Q5,Am I consuming more units than in the same month last year?,
+IESCO_0002,Q6,"What are my average monthly units consumed, and how does this month compare?",
+IESCO_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+IESCO_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+IESCO_0002,Q9,Have my units consumed gone up or down over the last 3 months?,
+IESCO_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+IESCO_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+IESCO_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+IESCO_0003,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+IESCO_0003,Q2,Which month in the last 12 months had the highest units consumed?,
+IESCO_0003,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+IESCO_0003,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+IESCO_0003,Q5,Am I consuming more units than in the same month last year?,
+IESCO_0003,Q6,"What are my average monthly units consumed, and how does this month compare?",
+IESCO_0003,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+IESCO_0003,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+IESCO_0003,Q9,Have my units consumed gone up or down over the last 3 months?,
+IESCO_0003,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+IESCO_0003,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+IESCO_0003,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+IESCO_0005,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+IESCO_0005,Q2,Which month in the last 12 months had the highest units consumed?,
+IESCO_0005,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+IESCO_0005,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+IESCO_0005,Q5,Am I consuming more units than in the same month last year?,
+IESCO_0005,Q6,"What are my average monthly units consumed, and how does this month compare?",
+IESCO_0005,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+IESCO_0005,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+IESCO_0005,Q9,Have my units consumed gone up or down over the last 3 months?,
+IESCO_0005,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+IESCO_0005,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+IESCO_0005,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+KESC_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+KESC_0002,Q2,Which month in the last 12 months had the highest units consumed?,
+KESC_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+KESC_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+KESC_0002,Q5,Am I consuming more units than in the same month last year?,
+KESC_0002,Q6,"What are my average monthly units consumed, and how does this month compare?",
+KESC_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+KESC_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+KESC_0002,Q9,Have my units consumed gone up or down over the last 3 months?,
+KESC_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+KESC_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+KESC_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+KESC_0003,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+KESC_0003,Q2,Which month in the last 12 months had the highest units consumed?,
+KESC_0003,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+KESC_0003,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+KESC_0003,Q5,Am I consuming more units than in the same month last year?,
+KESC_0003,Q6,"What are my average monthly units consumed, and how does this month compare?",
+KESC_0003,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+KESC_0003,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+KESC_0003,Q9,Have my units consumed gone up or down over the last 3 months?,
+KESC_0003,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+KESC_0003,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+KESC_0003,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+KESC_0005,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+KESC_0005,Q2,Which month in the last 12 months had the highest units consumed?,
+KESC_0005,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+KESC_0005,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+KESC_0005,Q5,Am I consuming more units than in the same month last year?,
+KESC_0005,Q6,"What are my average monthly units consumed, and how does this month compare?",
+KESC_0005,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+KESC_0005,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+KESC_0005,Q9,Have my units consumed gone up or down over the last 3 months?,
+KESC_0005,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+KESC_0005,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+KESC_0005,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+KESC_0006,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+KESC_0006,Q2,Which month in the last 12 months had the highest units consumed?,
+KESC_0006,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+KESC_0006,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+KESC_0006,Q5,Am I consuming more units than in the same month last year?,
+KESC_0006,Q6,"What are my average monthly units consumed, and how does this month compare?",
+KESC_0006,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+KESC_0006,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+KESC_0006,Q9,Have my units consumed gone up or down over the last 3 months?,
+KESC_0006,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+KESC_0006,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+KESC_0006,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+LESCO_0001,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+LESCO_0001,Q2,Which month in the last 12 months had the highest units consumed?,
+LESCO_0001,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+LESCO_0001,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+LESCO_0001,Q5,Am I consuming more units than in the same month last year?,
+LESCO_0001,Q6,"What are my average monthly units consumed, and how does this month compare?",
+LESCO_0001,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+LESCO_0001,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+LESCO_0001,Q9,Have my units consumed gone up or down over the last 3 months?,
+LESCO_0001,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+LESCO_0001,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+LESCO_0001,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+LESCO_0002,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+LESCO_0002,Q2,Which month in the last 12 months had the highest units consumed?,
+LESCO_0002,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+LESCO_0002,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+LESCO_0002,Q5,Am I consuming more units than in the same month last year?,
+LESCO_0002,Q6,"What are my average monthly units consumed, and how does this month compare?",
+LESCO_0002,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+LESCO_0002,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+LESCO_0002,Q9,Have my units consumed gone up or down over the last 3 months?,
+LESCO_0002,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+LESCO_0002,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+LESCO_0002,Q12,"If I consume the same units as last month, what would my bill be roughly?",
+LESCO_0008,Q1,Is this a net-metered (solar) connection or a standard connection? How did you tell?,
+LESCO_0008,Q2,Which month in the last 12 months had the highest units consumed?,
+LESCO_0008,Q3,"How much fuel adjustment am I being charged (shown as FPA or FCA on the bill), and for which month?",
+LESCO_0008,Q4,"If I don't pay on time, what late payment surcharges will be added?",
+LESCO_0008,Q5,Am I consuming more units than in the same month last year?,
+LESCO_0008,Q6,"What are my average monthly units consumed, and how does this month compare?",
+LESCO_0008,Q7,How many more units do I consume in summer (June-August) than in winter (December-February)?,
+LESCO_0008,Q8,"Looking at the payments for the 12 months shown on the bill, have I been paying every bill?",
+LESCO_0008,Q9,Have my units consumed gone up or down over the last 3 months?,
+LESCO_0008,Q10,"Based on the 12 months trend, how many units should I expect to consume next month?",
+LESCO_0008,Q11,"If I wanted to spread my electricity cost evenly across the year, how much should I set aside each month?",
+LESCO_0008,Q12,"If I consume the same units as last month, what would my bill be roughly?",
