@@ -8,13 +8,19 @@ but Pydantic fields must be declared explicitly for validation).
 
 from __future__ import annotations
 
+import re
 from typing import Any, ClassVar, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
 
 class BillHistoryEntry(BaseModel):
-    """One row of the 12-month BILL HISTORY table printed on the bill."""
+    """One row of the 12-month BILL HISTORY table printed on the bill.
+
+    Values are cleaned tolerantly: LLM/OCR junk like 'B654', 'PAYMENT (RS)' or
+    '1,234 Rs' must never fail validation -- unparseable cells become None and
+    the row is filtered out later by core.extractor.sanitize_history.
+    """
 
     model_config = {"extra": "ignore", "str_strip_whitespace": True}
 
@@ -23,6 +29,32 @@ class BillHistoryEntry(BaseModel):
     units: Optional[float] = None
     bill_amount: Optional[float] = None
     payment_amount: Optional[float] = None
+
+    NUMERIC: ClassVar[frozenset[str]] = frozenset({"units", "bill_amount", "payment_amount"})
+
+    # words that legitimately accompany numbers on bills
+    _UNIT_WORDS: ClassVar[re.Pattern] = re.compile(
+        r"\b(rs|pkr|kwh|units?|amount|bill|payment|total)\b\.?", re.IGNORECASE)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _clean(cls, v: Any, info) -> Any:  # noqa: ANN001
+        if info.field_name in cls.NUMERIC:
+            if v is None:
+                return None
+            if isinstance(v, (int, float)):
+                return float(v)
+            s = str(v).replace(",", "")
+            cleaned = cls._UNIT_WORDS.sub(" ", s)
+            if re.search(r"[A-Za-z]", cleaned):
+                # stray letters (e.g. 'B654', 'MP26', 'G4(RS)') => OCR junk
+                return None
+            match = re.search(r"-?\d+(?:\.\d+)?", cleaned)
+            return float(match.group(0)) if match else None
+        if isinstance(v, str):
+            v = v.strip()
+            return v or None
+        return v
 
 
 class BillData(BaseModel):

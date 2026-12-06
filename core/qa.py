@@ -164,7 +164,18 @@ def answer_question(question: str, bill_data: dict[str, Any],
         question=question.strip(),
     )
     with trace_span("llm.qa", attributes={"qa.question": question}) as span:
-        response = _get_llm().invoke([{"role": "user", "content": prompt}])
+        try:
+            response = _get_llm().invoke([{"role": "user", "content": prompt}])
+        except Exception as exc:
+            import os
+            if "not found" in str(exc) and "404" in str(exc):
+                model = os.environ.get("OLLAMA_MODEL", "llama3.1:8b")
+                raise RuntimeError(
+                    f"Ollama model '{model}' is not downloaded on this machine.\n"
+                    f"Fix: open a terminal and run  ollama pull {model}  "
+                    "(~5 GB, one-time), then retry."
+                ) from exc
+            raise
         answer = response.content.strip()
         set_io(span, input_value=prompt, output_value=answer)
     return answer
