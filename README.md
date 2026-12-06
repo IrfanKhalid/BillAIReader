@@ -9,7 +9,7 @@ self-hosted, no cloud dependency.
 ## Architecture
 
 ```
-Upload image ─► PaddleOCR (text lines) ─► Ollama LLM extraction (JSON mode)
+Upload image ─► PaddleOCR (text lines) ─► Ollama LLM extraction (JSON mode) / Open AI Api
                                             │  validated with Pydantic (BillData)
                                             ▼
                                       SQLite store (history)
@@ -23,12 +23,14 @@ Phoenix renders at http://localhost:6006.
 ## Prerequisites
 
 1. **Python 3.10+**
-2. **Ollama** — install from https://ollama.com, then:
+2. We will need paddleocr with Server as it gives better accuracy, mobile version missed a lot of details. we used compatible with the GPU ones to get better speed and accuracy
+3. **Ollama** — install from https://ollama.com, then:
    ```powershell
    ollama pull llama3.1:8b     # ~4.9 GB; needs ~8 GB free RAM
    ollama serve                # if not running as a background service
    ```
-3. **Phoenix** (monitoring UI, optional but recommended):
+4. If not Ollama then Open AI ApiKey, we have used gpt-4o-mini 
+5. **Phoenix** (monitoring UI, optional but recommended):
    ```powershell
    phoenix serve               # dashboard at http://localhost:6006
    ```
