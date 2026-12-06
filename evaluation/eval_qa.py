@@ -36,9 +36,9 @@ contain the key information? Reply with exactly one JSON object:
 
 
 def _judge(expected: str, actual: str) -> tuple[bool, str]:
-    from langchain_ollama import ChatOllama
+    from core.llm_factory import get_llm
 
-    llm = ChatOllama(model="llama3.1:8b", temperature=0.0, format="json")
+    llm = get_llm(json_mode=True)
     resp = llm.invoke([{"role": "user", "content": JUDGE_PROMPT.format(expected=expected, actual=actual)}])
     verdict = json.loads(resp.content)
     return bool(verdict.get("correct")), verdict.get("reason", "")

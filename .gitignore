@@ -8,3 +8,6 @@ data/*
 # third-party challenge materials (bills + participant guide) stay local
 evaluation/data/
 phoenix_trace/
+
+# private configuration (API keys) - never commit
+.env

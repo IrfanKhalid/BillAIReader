@@ -112,7 +112,7 @@ def main() -> None:
     # ---- 2. extraction through the real prompt/validation path, mocked LLM ----
     fake_llm = _FakeLLM()
     original_get_llm = extractor._get_llm
-    extractor._get_llm = lambda: fake_llm
+    extractor._get_llm = lambda **kwargs: fake_llm
     try:
         bill = extractor.extract_with_retry(ocr_text)
     finally:
@@ -149,7 +149,7 @@ def main() -> None:
     # ---- 5. Q&A through the real prompt path, mocked LLM ----
     fake_qa_llm = _FakeLLM()
     original_qa_llm = qa._get_llm
-    qa._get_llm = lambda: fake_qa_llm
+    qa._get_llm = lambda **kwargs: fake_qa_llm
     try:
         answer = qa.answer_question("How much do I have to pay, and by when?",
                                     record, store.list_bills())

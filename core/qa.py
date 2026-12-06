@@ -139,14 +139,10 @@ def compute_analytics(bill: dict[str, Any]) -> dict[str, Any]:
 
 
 def _get_llm():
-    import os
+    """Create the configured chat model (provider-agnostic)."""
+    from core.llm_factory import get_llm
 
-    from langchain_ollama import ChatOllama
-
-    return ChatOllama(
-        model=os.environ.get("OLLAMA_MODEL", "llama3.1:8b"),
-        temperature=0.0,
-    )
+    return get_llm()
 
 
 def answer_question(question: str, bill_data: dict[str, Any],
@@ -167,13 +163,20 @@ def answer_question(question: str, bill_data: dict[str, Any],
         try:
             response = _get_llm().invoke([{"role": "user", "content": prompt}])
         except Exception as exc:
-            import os
             if "not found" in str(exc) and "404" in str(exc):
-                model = os.environ.get("OLLAMA_MODEL", "llama3.1:8b")
+                from config.settings import SETTINGS
+                model = (SETTINGS.openai_model if SETTINGS.llm_provider == "openai"
+                         else SETTINGS.ollama_model)
                 raise RuntimeError(
-                    f"Ollama model '{model}' is not downloaded on this machine.\n"
-                    f"Fix: open a terminal and run  ollama pull {model}  "
-                    "(~5 GB, one-time), then retry."
+                    f"Model '{model}' is not available on the configured provider "
+                    f"({SETTINGS.llm_provider}).\n"
+                    + ("Fix: run  ollama pull " + SETTINGS.ollama_model
+                       if SETTINGS.llm_provider == "ollama"
+                       else "Fix: check OPENAI_MODEL in .env (e.g. gpt-4o-mini).")
+                ) from exc
+            if "401" in str(exc):
+                raise RuntimeError(
+                    "The LLM API rejected the API key (401). Check OPENAI_API_KEY in .env."
                 ) from exc
             raise
         answer = response.content.strip()
