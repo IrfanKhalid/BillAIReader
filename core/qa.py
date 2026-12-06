@@ -31,6 +31,17 @@ If the answer is not contained in either, say "I cannot find that information on
 For any arithmetic (totals, averages, comparisons, predictions) ALWAYS use the
 PRE-COMPUTED ANALYTICS figures -- do not do math yourself. Quote exact numbers.
 
+Answer rules:
+- Answer in plain English. NEVER include personal identifiers (consumer name,
+  address, reference number, consumer/account ID) -- say "the consumer".
+- Use ONLY the bill data and analytics above. Never use outside tariff or
+  rate knowledge, and never guess: if a needed value is not on the bill, say
+  "The bill does not show ...".
+- Label any estimate as an estimate and explain how it was calculated.
+- If a question has more than one reasonable interpretation, state which one
+  you answered (or answer both).
+- Always answer in English, even when parts of the bill are in Urdu.
+
 CURRENT BILL DATA (JSON):
 {bill}
 
@@ -79,7 +90,7 @@ def compute_analytics(bill: dict[str, Any]) -> dict[str, Any]:
         analytics["highest_units_month"] = {"month": peak.get("month"), "units": peak.get("units")}
         analytics["total_units_12m"] = sum(units_series)
 
-        if bill.get("units_consumed") is not None:
+        if bill.get("units_consumed") is not None and analytics["avg_monthly_units_12m"]:
             analytics["current_vs_avg_pct"] = round(
                 (bill["units_consumed"] - analytics["avg_monthly_units_12m"])
                 / analytics["avg_monthly_units_12m"] * 100, 1)
@@ -163,6 +174,11 @@ def answer_question(question: str, bill_data: dict[str, Any],
         try:
             response = _get_llm().invoke([{"role": "user", "content": prompt}])
         except Exception as exc:
+            from core.llm_factory import (connection_error_message,
+                                          is_connection_error)
+
+            if is_connection_error(exc):
+                raise RuntimeError(connection_error_message()) from exc
             if "not found" in str(exc) and "404" in str(exc):
                 from config.settings import SETTINGS
                 model = (SETTINGS.openai_model if SETTINGS.llm_provider == "openai"

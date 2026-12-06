@@ -19,27 +19,35 @@ logger = logging.getLogger(__name__)
 _OLLAMA_MODEL = "llama3.1:8b"  # override with env var OLLAMA_MODEL
 
 _RULES = """You are a precise data-extraction engine for electricity bills
-(Pakistani utilities: LESCO / IESCO / KESC).
+(Pakistani utilities: LESCO / IESCO / K-Electric).
 Extract the values of the attributes listed below from the raw OCR text of one bill.
 
 Rules:
 - Use ONLY information present in the OCR text. Never guess or invent values.
 - If an attribute cannot be found, use null.
-- Numbers: output as plain JSON numbers without currency symbols or thousand separators.
+- Numbers: output as plain JSON numbers without currency symbols or thousand
+  separators. Keep minus signs: negative amounts are credits / exported
+  units, and an amount ending in "CR" is a credit (54770CR -> -54770).
 - connection_type must be "NET-METERED" if the bill mentions net metering /
   solar buyback / green meter / export-import units; otherwise "STANDARD".
-- Parse the 12-month "BILL HISTORY" table into bill_history: one object per
-  row with keys month, status, units, bill_amount, payment_amount, ordered
-  oldest month first. Copy month codes verbatim (e.g. "SEP25"). Use null for
-  unreadable cells. If no history table exists, use [].
+- Parse the bill-history table or chart into bill_history: one object per
+  month with keys month, status, units, bill_amount, payment_amount, ordered
+  oldest month first. Use null for unreadable cells.
 - CRITICAL for bill_history: each row's month must be a 3-letter month code
-  with a year (e.g. "Sep25", "Mar26"). NEVER include the table header row
-  (labels like "MONTH", "UNITS", "BILL (RS.)", "PAYMENT (RS)") as a data row.
-  Values must be pure numbers -- if a cell contains letters or is unreadable,
-  use null instead of guessing. Ignore all Urdu text and any meter-photo
-  fragments; they are not table data.
-- payment-like figures on the bill are in Rs.; strip commas.
-
+  with a year (e.g. "Sep25", "Mar26"). NEVER include table header rows or
+  footer totals ("Deferred Amount", "Outstanding Installments") as data
+  rows. Values must be pure numbers -- if a cell contains letters or is
+  unreadable, use null instead of guessing. Ignore all Urdu text and any
+  meter-photo fragments; they are not table data.
+- payment-like figures on the bill are in Rs.; strip commas and currency is PKR.
+- Meter block mapping: meter_no is the printed meter serial (usually contains
+  letters, e.g. "MT-88991234", "S-1812742", "3-166208") - never a reading.
+  previous_reading and present_reading come from the columns labeled
+  PREVIOUS READING / PRESENT READING. units_consumed is the printed UNITS
+  value when shown (prefer it); only otherwise compute present - previous.
+  Readings are never negative - only net-metered history units (exports)
+  carry a minus sign.
+{type_rules}
 Output attributes:
 {schema}
 
@@ -70,6 +78,10 @@ def _invoke_llm(llm, system: str, user_text: str):
             [{"role": "system", "content": system}, {"role": "user", "content": user_text}]
         )
     except Exception as exc:
+        from core.llm_factory import connection_error_message, is_connection_error
+
+        if is_connection_error(exc):
+            raise RuntimeError(connection_error_message()) from exc
         if "not found" in str(exc) and "404" in str(exc):
             from config.settings import SETTINGS
 
@@ -90,6 +102,36 @@ def _invoke_llm(llm, system: str, user_text: str):
 
 
 _MONTH_ROW = re.compile(r"^[A-Za-z]{3}\D*?\d{2,4}$")
+
+
+def _merge_history(rows: list) -> list[dict]:
+    """
+    Combine duplicate months into one row: KE bills show units in the bar
+    chart and bill/payment amounts in a separate MM/YY table, so one month
+    can arrive as two rows. Merge non-null fields per parsed month and sort
+    chronologically.
+    """
+    from core.qa import _parse_month
+
+    by_month: dict[tuple[int, int], dict] = {}
+    for row in rows:
+        if hasattr(row, "model_dump"):
+            row = row.model_dump()
+        if not isinstance(row, dict):
+            continue
+        key = _parse_month(str(row.get("month") or ""))
+        if key is None:
+            continue
+        if key not in by_month:
+            by_month[key] = {k: row.get(k) for k in
+                             ("month", "status", "units", "bill_amount",
+                              "payment_amount")}
+        else:
+            existing = by_month[key]
+            for field, value in row.items():
+                if field in existing and existing[field] is None and value is not None:
+                    existing[field] = value
+    return [by_month[key] for key in sorted(by_month)]
 
 
 def sanitize_history(rows: list) -> list[dict]:
@@ -125,9 +167,14 @@ def extract_bill(ocr_text: str) -> BillData:
     Raises RuntimeError if the LLM is unreachable or output never validates.
     """
     from config.attributes import schema_hint
+    from config.bill_types import detect_bill_type, type_instructions
 
-    system = _RULES.format(schema=schema_hint())
-    with trace_span("llm.extraction") as span:
+    bill_type = detect_bill_type(ocr_text)
+    logger.info("Detected bill type: %s", bill_type)
+    system = _RULES.format(schema=schema_hint(),
+                           type_rules=type_instructions(bill_type))
+    with trace_span("llm.extraction",
+                    attributes={"bill.type": bill_type}) as span:
         try:
             llm = _get_llm()
         except Exception as exc:
@@ -142,10 +189,11 @@ def extract_bill(ocr_text: str) -> BillData:
 
     parsed = json.loads(_strip_json_fence(raw))
     bill = BillData.model_validate(parsed)
-    cleaned = sanitize_history(bill.bill_history)
-    if len(cleaned) != len(bill.bill_history):
+    merged = _merge_history(bill.bill_history)
+    cleaned = sanitize_history(merged)
+    if len(cleaned) != len(merged):
         logger.warning("sanitize_history: dropped %d garbage rows (kept %d)",
-                       len(bill.bill_history) - len(cleaned), len(cleaned))
+                       len(merged) - len(cleaned), len(cleaned))
     bill.bill_history = [BillHistoryEntry(**r) for r in cleaned]
     return bill
 

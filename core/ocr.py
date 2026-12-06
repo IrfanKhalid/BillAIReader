@@ -9,6 +9,7 @@ the default is the lightweight mobile models.
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import logging
 import os
@@ -25,13 +26,18 @@ logger = logging.getLogger(__name__)
 
 _ocr = None  # lazy singleton; PaddleOCR loads a big model on first use
 
+# OCR result cache keyed by file-content hash: re-running the same image
+# (e.g. clicking Extract Attributes again) skips the slow CPU inference.
+_ocr_cache: dict[str, dict] = {}
+_OCR_CACHE_LIMIT = 16
+
 
 def _get_ocr():
     global _ocr
     if _ocr is None:
         from paddleocr import PaddleOCR  # heavy import, keep local
 
-        size = os.environ.get("PADDLE_MODEL_SIZE", "mobile")  # "server" = max accuracy (slow on CPU)
+        size = os.environ.get("PADDLE_MODEL_SIZE", "server")  # "server" = max accuracy (slow on CPU)
         init_kwargs = {"lang": "en"}
         params = inspect.signature(PaddleOCR.__init__).parameters
         if "use_textline_orientation" in params:
@@ -89,6 +95,13 @@ def run_ocr(image_path: str | Path) -> dict:
     if not path.is_file():
         raise FileNotFoundError(f"Image not found: {path}")
 
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    cached = _ocr_cache.get(digest)
+    if cached is not None:
+        logger.info("OCR cache hit for %s", path.name)
+        return {"lines": list(cached["lines"]),
+                "confidences": list(cached["confidences"])}
+
     with trace_span("ocr.paddle", attributes={"ocr.image_path": str(path)}) as span:
         try:
             engine = _get_ocr()
@@ -108,6 +121,10 @@ def run_ocr(image_path: str | Path) -> dict:
             round(sum(confidences) / len(confidences), 4) if confidences else 0.0,
         )
     logger.info("OCR extracted %d text lines from %s", len(lines), path.name)
+
+    if len(_ocr_cache) >= _OCR_CACHE_LIMIT:      # tiny LRU: drop oldest entry
+        _ocr_cache.pop(next(iter(_ocr_cache)))
+    _ocr_cache[digest] = {"lines": list(lines), "confidences": list(confidences)}
     return {"lines": lines, "confidences": confidences}
 
 

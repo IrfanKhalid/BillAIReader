@@ -11,7 +11,6 @@ Auditing/monitoring:
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -21,15 +20,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import streamlit as st
 
 from config.attributes import ATTRIBUTES, ATTRIBUTE_LIST
-from core import qa, store
+from config.settings import SETTINGS
+from core import batch, qa, store
 from core.extractor import extract_with_retry
+from core.llm_factory import describe_provider
 from core.ocr import run_ocr
 
 st.set_page_config(page_title="Electricity Bill OCR", page_icon="⚡", layout="wide")
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 
-MODEL_NAME = os.environ.get("OLLAMA_MODEL", "llama3.1:8b")
+PROVIDER = describe_provider()   # e.g. "ollama:llama3.1:8b" or "openai:gpt-4o-mini"
 
 
 # ---------------------------------------------------------------- session init
@@ -59,7 +60,7 @@ def process_bill(uploaded_file) -> None:
         ocr = run_ocr(save_path)
         st.session_state.ocr_lines = ocr["lines"]
 
-    with st.spinner(f"Extracting attributes with {MODEL_NAME} (local Ollama) ..."):
+    with st.spinner(f"Extracting attributes with {PROVIDER} ..."):
         bill = extract_with_retry("\n".join(ocr["lines"]))
         record = bill.model_dump()
         st.session_state.bill_json = record
@@ -69,12 +70,62 @@ def process_bill(uploaded_file) -> None:
                                    f"✅ Extracted bill **{uploaded_file.name}**. "
                                    "Ask me anything about it below."))
 
+    # ---- batch CSV plumbing: append the JSON, then answer matched questions ----
+    try:
+        csv_path = batch.append_bill(SETTINGS.bill_csv,
+                                     uploaded_file.name, record)
+        st.session_state.chat.append(
+            ("assistant", f"📄 Bill JSON appended to `{csv_path.name}`."))
+        l1_path = batch.append_level1(SETTINGS.level1_csv,
+                                      Path(uploaded_file.name).stem, record)
+        st.session_state.chat.append(
+            ("assistant",
+             f"📤 Submission row written to `{l1_path.parent.name}/{l1_path.name}` "
+             f"(bill_id `{Path(uploaded_file.name).stem}`)."))
+    except Exception as exc:  # noqa: BLE001 - keep the app usable on IO errors
+        st.session_state.chat.append(
+            ("assistant", f"⚠️ Could not write CSV files: {exc}"))
+
+    try:
+        with st.spinner(f"Answering questions from `{Path(SETTINGS.qa_csv).name}` "
+                        "(one LLM call per matched row) ..."):
+            answered = batch.answer_questions(
+                SETTINGS.qa_csv, uploaded_file.name, record, store.list_bills())
+    except Exception as exc:  # noqa: BLE001
+        st.session_state.chat.append(
+            ("assistant",
+             f"⚠️ Could not answer questions from `{SETTINGS.qa_csv}`: {exc}"))
+        answered = []
+    try:
+        with st.spinner("Answering level-2 challenge questions for this bill ..."):
+            l2 = batch.answer_level2(SETTINGS.level2_csv, SETTINGS.level1_csv,
+                                     only_bill_id=Path(uploaded_file.name).stem)
+    except Exception as exc:  # noqa: BLE001
+        st.session_state.chat.append(
+            ("assistant", f"⚠️ Could not fill level-2 answers: {exc}"))
+        l2 = []
+    if l2:
+        st.session_state.chat.append(
+            ("assistant",
+             f"💬 Level-2: answered {len(l2)} question(s) for "
+             f"`{Path(uploaded_file.name).stem}` (written into the answer column "
+             f"of `{Path(SETTINGS.level2_csv).name}`)."))
+    if answered:
+        st.session_state.chat.append(
+            ("assistant",
+             f"💬 Answered {len(answered)} question(s) from "
+             f"`{Path(SETTINGS.qa_csv).name}` (answers written back to the "
+             "matching rows):"))
+        for question, answer in answered:
+            st.session_state.chat.append(("user", question))
+            st.session_state.chat.append(("assistant", answer))
+
 
 # ---------------------------------------------------------------- layout
 st.title("⚡ Electricity Bill OCR & Q&A")
 st.caption(
     f"Upload a bill image → PaddleOCR → structured JSON ({len(ATTRIBUTE_LIST)} attributes) "
-    f"→ natural-language answers via {MODEL_NAME} (local, offline)."
+    f"→ natural-language answers via {PROVIDER}."
 )
 
 with st.sidebar:
@@ -99,7 +150,7 @@ with st.sidebar:
         "Every OCR call, prompt, and LLM answer is traced with OpenTelemetry.\n\n"
         "Start the audit UI with:\n\n"
         "```\nphoenix serve   # → http://localhost:6006\n```\n\n"
-        f"Ollama model: `{MODEL_NAME}`"
+        f"LLM provider: `{PROVIDER}`"
     )
 
 if extract_btn and uploaded is not None:

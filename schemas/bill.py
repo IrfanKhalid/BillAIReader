@@ -44,13 +44,19 @@ class BillHistoryEntry(BaseModel):
                 return None
             if isinstance(v, (int, float)):
                 return float(v)
-            s = str(v).replace(",", "")
+            s = str(v).replace(",", "").strip()
+            credit = s.upper().endswith("CR")     # e.g. '54770CR' = credit
+            if credit:
+                s = s[:-2]
             cleaned = cls._UNIT_WORDS.sub(" ", s)
             if re.search(r"[A-Za-z]", cleaned):
                 # stray letters (e.g. 'B654', 'MP26', 'G4(RS)') => OCR junk
                 return None
             match = re.search(r"-?\d+(?:\.\d+)?", cleaned)
-            return float(match.group(0)) if match else None
+            if not match:
+                return None
+            value = float(match.group(0))
+            return -abs(value) if credit else value
         if isinstance(v, str):
             v = v.strip()
             return v or None
@@ -126,11 +132,18 @@ class BillData(BaseModel):
         if info.field_name in cls.NUMERIC_FIELDS:
             if isinstance(v, (int, float)):
                 return float(v)
-            s = str(v).replace(",", "")
+            s = str(v).replace(",", "").strip()
+            credit = s.upper().endswith("CR")     # '54770CR' = credit
+            if credit:
+                s = s[:-2].strip()
             for token in ("kwh", "rs", "usd", "$", "€", "£", "pkr", "inr"):
                 s = s.replace(token, "").strip()
+            if "/" in s:                          # '39411/2' = two stacked values
+                s = s.split("/")[0].strip()
             try:
-                return float(s)
+                value = float(s)
             except ValueError:
                 return v  # leave as-is; not numeric -> stays None via type coercion
+            return -abs(value) if credit else value
         return v
+

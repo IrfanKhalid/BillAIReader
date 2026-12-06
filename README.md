@@ -75,6 +75,29 @@ the Q&A prompt — the LLM only phrases the answer, it never does arithmetic.
 To add an attribute: add an `Attribute(...)` entry in `config/attributes.py`
 and a matching Pydantic field in `schemas/bill.py`. Nothing else changes.
 
+## Batch CSV / Excel Q&A
+
+Every extraction is also persisted to a CSV file and used to answer a
+pre-defined question list automatically:
+
+- `BILL_CSV` (`.env`, default `data/extracted_bills.csv`) — one row per
+  extracted bill: `image` filename, every attribute as its own column, the
+  `bill_history` array as a JSON string, and an `extracted_at` timestamp.
+- `QA_CSV` (`.env`, default `data/questions.csv`) — a CSV **or** Excel file of
+  questions. Columns: an image column (`image` / `filename` / ...) plus any
+  number of question columns (`question`, `question1`, ...); answers are
+  written back into the matching `answer` / `answer1` columns of the row whose
+  image column equals the uploaded filename. Example:
+
+  ```
+  image,question,answer
+  IESCO_0002.jpg,How much do I have to pay and by when?,
+  ```
+
+Both steps run automatically after **Extract Attributes** (see
+`core/batch.py`), and the answers also appear in the chat pane. The LLM used
+is the one chosen by `LLM_PROVIDER` in `.env`.
+
 ## Auditing & monitoring model performance
 
 | Capability | Where |
@@ -113,6 +136,7 @@ schemas/bill.py           Pydantic validation model
 core/ocr.py               PaddleOCR wrapper
 core/extractor.py         Ollama JSON-mode extraction + retry
 core/qa.py                Grounded natural-language Q&A
+core/batch.py             Bill CSV persistence + batch Q&A into CSV/Excel
 core/store.py             SQLite persistence
 core/tracing.py           OpenTelemetry → Phoenix
 evaluation/               Auditing scripts + golden dataset
